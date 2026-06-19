@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anahita Neogi — Math AA HL Revision</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f7f7f5;--bg3:#f0efe9;
+  --text:#1a1a1a;--text2:#6b6b6b;--text3:#999;
+  --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+  --blue-bg:#e6f1fb;--blue-text:#0c447c;--blue-border:#b5d4f4;
+  --green-bg:#eaf3de;--green-text:#27500a;--green-border:#c0dd97;
+  --green-dark:#27500a;
+  --amber-bg:#faeeda;--amber-text:#633806;--amber-border:#fac775;
+  --red-bg:#fcebeb;--red-text:#791f1f;--red-border:#f7c1c1;
+  --purple-bg:#eeedfe;--purple-text:#3c3489;--purple-border:#cecbf6;
+  --radius:8px;--radius-lg:12px;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono','Fira Code',monospace;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#1c1c1e;--bg2:#2c2c2e;--bg3:#3a3a3c;
+    --text:#f2f2f7;--text2:#aeaeb2;--text3:#636366;
+    --border:rgba(255,255,255,0.12);--border2:rgba(255,255,255,0.22);
+    --blue-bg:#0c2540;--blue-text:#b5d4f4;--blue-border:#185fa5;
+    --green-bg:#173404;--green-text:#c0dd97;--green-border:#3b6d11;
+    --green-dark:#c0dd97;
+    --amber-bg:#412402;--amber-text:#fac775;--amber-border:#854f0b;
+    --red-bg:#501313;--red-text:#f7c1c1;--red-border:#a32d2d;
+    --purple-bg:#26215c;--purple-text:#cecbf6;--purple-border:#534ab7;
+  }
+}
+body{font-family:var(--font);font-size:14px;color:var(--text);background:var(--bg);line-height:1.5}
+button{font-family:var(--font);cursor:pointer}
+input{font-family:var(--font)}
+
+/* ── APP SHELL ── */
+#app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:216px;flex-shrink:0;border-right:0.5px solid var(--border);background:var(--bg2);display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sid-head{padding:14px 12px 10px;border-bottom:0.5px solid var(--border)}
+.sid-head .sname{font-size:13px;font-weight:600;color:var(--text)}
+.sid-head .ssub{font-size:11px;color:var(--text2);margin-top:2px}
+.prog-track{height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden}
+.prog-fill{height:100%;background:#639922;border-radius:2px;transition:width .4s}
+.prog-lbl{font-size:10px;color:var(--text3);margin-top:3px}
+.tlist{flex:1;overflow-y:auto;padding:4px 0 8px}
+.tgroup-lbl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;padding:10px 12px 3px}
+.tbtn{width:100%;text-align:left;padding:6px 12px;border:none;background:transparent;display:flex;align-items:center;gap:7px;color:var(--text2);transition:background .12s;border-radius:0}
+.tbtn:hover{background:var(--bg3)}
+.tbtn.active{background:var(--bg);color:var(--text);font-weight:600}
+.tbtn .ico{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.tbtn .tlbl{font-size:11px;flex:1;line-height:1.3}
+.tbtn .ck{margin-left:auto;color:#639922;font-size:14px;flex-shrink:0}
+.ico-p1{background:var(--red-bg);color:var(--red-text)}
+.ico-p2{background:var(--amber-bg);color:var(--amber-text)}
+.ico-p3{background:var(--green-bg);color:var(--green-text)}
+.ico-nw{background:var(--purple-bg);color:var(--purple-text)}
+.sid-foot{padding:10px 12px;border-top:0.5px solid var(--border)}
+.sid-foot button{width:100%;padding:7px;font-size:11px;border:0.5px solid var(--border2);border-radius:var(--radius);background:transparent;color:var(--text2)}
+.sid-foot button:hover{background:var(--bg3)}
+
+/* ── TOPBAR ── */
+.topbar{padding:11px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--bg)}
+.topbar .ttl{font-size:13px;font-weight:600;color:var(--text)}
+.bdgs{display:flex;gap:5px;align-items:center}
+.bdg{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+
+/* ── TABS ── */
+.tabbar{display:flex;border-bottom:0.5px solid var(--border);background:var(--bg);flex-shrink:0}
+.tab{padding:8px 14px;font-size:12px;border:none;border-bottom:2px solid transparent;background:transparent;color:var(--text2);transition:color .12s}
+.tab.on{color:var(--text);font-weight:600;border-bottom-color:var(--text)}
+
+/* ── CONTENT PANE ── */
+.pane{flex:1;overflow-y:auto;padding:16px;background:var(--bg)}
+.pane.hide{display:none}
+
+/* ── LEARN CONTENT ── */
+.ctx-box{border-radius:var(--radius);padding:10px 13px;font-size:12px;line-height:1.6;margin-bottom:14px;border:0.5px solid}
+.ctx-r{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+.ctx-a{background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border)}
+.ctx-g{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+.ctx-p{background:var(--purple-bg);color:var(--purple-text);border-color:var(--purple-border)}
+.sec-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);margin-bottom:7px}
+.lcard{border:0.5px solid var(--border);border-radius:var(--radius);padding:11px 13px;margin-bottom:9px;background:var(--bg2)}
+.lcard .ct{font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px}
+.lcard .cb{font-size:12px;color:var(--text2);line-height:1.65}
+.fbox{background:var(--bg3);border-radius:var(--radius);padding:9px 13px;font-family:var(--mono);font-size:11px;color:var(--text);margin:8px 0;line-height:1.85}
+.steps{list-style:none;padding:0;margin:5px 0}
+.steps li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:12px;color:var(--text);line-height:1.5;border-bottom:0.5px solid var(--border)}
+.steps li:last-child{border-bottom:none}
+.snum{min-width:19px;height:19px;border-radius:50%;background:var(--blue-bg);color:var(--blue-text);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.warn{background:var(--amber-bg);padding:10px 13px;font-size:12px;color:var(--amber-text);border-left:3px solid #ef9f27;margin:8px 0;line-height:1.6}
+.warn strong{display:block;margin-bottom:2px;font-weight:700}
+.mast-btn{width:100%;padding:10px;font-size:12px;font-weight:600;border-radius:var(--radius);border:0.5px solid var(--green-border);background:var(--green-bg);color:var(--green-text);cursor:pointer;margin-top:12px;transition:all .15s}
+.mast-btn.done{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+.mast-btn:hover{opacity:.85}
+
+/* ── PRACTICE ── */
+.qa{border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:11px}
+.qh{background:var(--bg2);padding:8px 13px;font-size:11px;font-weight:600;border-bottom:0.5px solid var(--border);display:flex;justify-content:space-between;color:var(--text2)}
+.qbody{padding:11px 13px;font-size:13px;line-height:1.55;color:var(--text)}
+.qopts{padding:0 13px 11px;display:flex;flex-direction:column;gap:6px}
+.qopt{padding:8px 11px;border:0.5px solid var(--border2);border-radius:var(--radius);font-size:12px;background:var(--bg);text-align:left;color:var(--text);transition:background .12s}
+.qopt:hover:not(:disabled){background:var(--bg2)}
+.qopt.cor{background:var(--green-bg);border-color:var(--green-border);color:var(--green-text);font-weight:600}
+.qopt.wrg{background:var(--red-bg);border-color:var(--red-border);color:var(--red-text)}
+.qopt.rev{opacity:.5;cursor:default}
+.qexp{padding:9px 13px 12px;border-top:0.5px solid var(--border);font-size:12px;color:var(--text2);line-height:1.6;display:none}
+.qexp.on{display:block}
+
+
+
+/* ── TEACHER DASHBOARD ── */
+#dashboard{display:none;padding:24px;overflow-y:auto;flex:1;background:var(--bg)}
+.dash-title{font-size:20px;font-weight:700;margin-bottom:4px}
+.dash-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.dstat{background:var(--bg2);border-radius:var(--radius);padding:14px;text-align:center}
+.dstat .dn{font-size:24px;font-weight:700}
+.dstat .dl{font-size:11px;color:var(--text2);margin-top:2px}
+.dash-table{width:100%;border-collapse:collapse;font-size:12px}
+.dash-table th{text-align:left;padding:8px 12px;border-bottom:0.5px solid var(--border2);color:var(--text2);font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.dash-table td{padding:9px 12px;border-bottom:0.5px solid var(--border);color:var(--text);vertical-align:middle}
+.dash-table tr:last-child td{border-bottom:none}
+.dash-table tr:hover td{background:var(--bg2)}
+.score-pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:600}
+.pill-good{background:var(--green-bg);color:var(--green-text)}
+.pill-mid{background:var(--amber-bg);color:var(--amber-text)}
+.pill-low{background:var(--red-bg);color:var(--red-text)}
+.pill-none{background:var(--bg3);color:var(--text3)}
+.pill-done{background:var(--green-bg);color:var(--green-text)}
+.pill-pend{background:var(--bg3);color:var(--text3)}
+.dash-note{font-size:11px;color:var(--text3);margin-top:6px;font-style:italic}
+.last-seen{font-size:11px;color:var(--text3)}
+
+/* ── LOGIN OVERLAY ── */
+#login{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:100}
+.login-card{background:var(--bg);border-radius:var(--radius-lg);padding:28px 32px;width:320px;border:0.5px solid var(--border2)}
+.login-card h2{font-size:16px;font-weight:700;margin-bottom:4px}
+.login-card p{font-size:12px;color:var(--text2);margin-bottom:18px}
+.login-card input{width:100%;padding:9px 12px;border:0.5px solid var(--border2);border-radius:var(--radius);font-size:13px;background:var(--bg2);color:var(--text);outline:none;margin-bottom:10px}
+.login-card input:focus{border-color:#378add}
+.login-card button{width:100%;padding:10px;border-radius:var(--radius);border:none;background:#185fa5;color:#fff;font-size:13px;font-weight:600}
+.login-card button:hover{background:#0c447c}
+.login-err{font-size:11px;color:var(--red-text);margin-top:6px;display:none}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-card">
+    <h2>Anahita — Math AA HL</h2>
+    <p>Enter your name to start, or the teacher password to view the dashboard.</p>
+    <input type="text" id="login-name" placeholder="Your name (e.g. Anahita)" autocomplete="off">
+    <input type="password" id="login-pass" placeholder="Teacher password (optional)">
+    <button onclick="doLogin()">Continue</button>
+    <div class="login-err" id="login-err">Please enter your name.</div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="sidebar">
+    <div class="sid-head">
+      <div class="sname" id="sid-name">Loading...</div>
+      <div class="ssub">Math AA HL — P1 + P2 gaps</div>
+      <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+      <div class="prog-lbl" id="prog-lbl">0 of 17 mastered</div>
+    </div>
+    <div class="tlist" id="tlist"></div>
+    <div class="sid-foot">
+      <button onclick="showDash()">Teacher view</button>
+    </div>
+  </div>
+  <div class="main" id="main-area">
+    <div class="topbar">
+      <span class="ttl" id="ttl">Loading...</span>
+      <div class="bdgs">
+        <span class="bdg" id="pbdg"></span>
+        <span class="bdg" id="sbdg" style="background:var(--blue-bg);color:var(--blue-text)"></span>
+      </div>
+    </div>
+    <div class="tabbar">
+      <button class="tab on" onclick="switchTab('learn')">Learn</button>
+      <button class="tab" onclick="switchTab('practice')">Practice</button>
+    </div>
+    <div class="pane" id="pane-learn"></div>
+    <div class="pane hide" id="pane-practice"></div>
+  </div>
+  <div id="dashboard">
+    <div class="dash-title">Teacher dashboard</div>
+    <div class="dash-sub" id="dash-sub">Loading student data...</div>
+    <div class="dash-stats" id="dash-stats"></div>
+    <table class="dash-table" id="dash-table">
+      <thead><tr><th>#</th><th>Topic</th><th>Source</th><th>Priority</th><th>Practice score</th><th>Mastered</th><th>Last attempt</th></tr></thead>
+      <tbody id="dash-body"></tbody>
+    </table>
+    <div class="dash-note" id="dash-note"></div>
+    <br>
+    <button onclick="hideDash()" style="padding:8px 16px;border-radius:var(--radius);border:0.5px solid var(--border2);background:var(--bg2);color:var(--text);font-size:12px">Back to learning</button>
+  </div>
+</div>
+
+<script>
+const TEACHER_PASS = 'IndusTeacher2026';
+const STORAGE_KEY = 'anahita_math_v3';
+let userName = '';
+let curTopic = 0, curTab = 'learn';
+let state = { mastered: {}, qAnswers: {}, lastSeen: {}, sessions: 0, firstLogin: null };
+
+// ── TOPIC DATA ──
+const TOPICS = [
+  {id:0,label:"Product rule",group:"P1 — Priority 1",ico:"p1",pri:"Priority 1",src:"P1 Q10",marks:"20 marks",ctx:"ctx-r",
+   ctxTxt:"Exam error: wrote f′(x)=−x²e⁻ˣ for f(x)=xe⁻ˣ. At home you got it right. The knowledge is there but not automatic.",
+   learn:`<div class="sec-lbl">The formula</div><div class="fbox">y = u·v &nbsp;→&nbsp; dy/dx = u′v + v′u</div><div class="warn"><strong>Your exact exam error on Q10</strong>You split f(x)=xe⁻ˣ as u=xe and v=−x. Correct: u=x and v=e⁻ˣ. The "e" belongs with the exponent, not with x.</div><div class="lcard"><div class="ct">Step-by-step: f(x) = xe⁻ˣ</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Identify: u=x, v=e⁻ˣ. Say this out loud before writing anything.</li><li><span class="snum">2</span>Differentiate: u′=1, v′=−e⁻ˣ (chain rule on e⁻ˣ).</li><li><span class="snum">3</span>Apply u′v+v′u: (1)(e⁻ˣ)+(−e⁻ˣ)(x) = e⁻ˣ(1−x).</li><li><span class="snum">4</span>Set =0: e⁻ˣ≠0 always, so 1−x=0 → x=1. Point A=(1, e⁻¹).</li></ul></div></div><div class="lcard"><div class="ct">Product vs quotient — the contrast rule</div><div class="cb">Product (×): u′v <strong>+</strong> v′u — PLUS sign.<br>Quotient (÷): (u′v <strong>−</strong> v′u)/v² — MINUS sign.<br>Say "product=plus, quotient=minus" every time you write either formula.</div></div>`,
+   qs:[{q:"For f(x)=xe⁻ˣ, the correct split is:",o:["u=xe, v=−x","u=x, v=e⁻ˣ","u=e⁻ˣ, v=x","u=xe⁻ˣ, v=1"],a:1,e:"u=x and v=e⁻ˣ. Split at the multiplication sign between two separate functions. Your exam error was u=xe."},
+       {q:"Applying the product rule to xe⁻ˣ gives:",o:["−x²e⁻ˣ","e⁻ˣ(1−x)","e⁻ˣ(1+x)","−xe⁻ˣ"],a:1,e:"u′v+v′u=(1)(e⁻ˣ)+(−e⁻ˣ)(x)=e⁻ˣ−xe⁻ˣ=e⁻ˣ(1−x). Option A was your exam error."},
+       {q:"The stationary point of f(x)=xe⁻ˣ is at x=",o:["x=0","x=1","x=e","x=−1"],a:1,e:"Set e⁻ˣ(1−x)=0. e⁻ˣ is never zero, so 1−x=0 → x=1."},
+       {q:"For y=x²eˣ, dy/dx equals:",o:["2xeˣ","eˣ(x²+2x)","2x+eˣ","x²eˣ"],a:1,e:"u=x², v=eˣ, u′=2x, v′=eˣ. Product rule: 2xeˣ+eˣx²=eˣ(2x+x²)."}],
+  },
+
+  {id:1,label:"Quotient rule sign",group:"P1 — Priority 1",ico:"p1",pri:"Priority 1",src:"P1 Q3",marks:"6 marks",ctx:"ctx-a",
+   ctxTxt:"Both exam and home: you wrote u′v + v′u in the quotient rule numerator. The quotient rule has a MINUS. Also: in P2 Q3 you wrote u′=8x for d/dx[6x²−4] — should be 12x.",
+   learn:`<div class="sec-lbl">The formula — note the MINUS</div><div class="fbox">y = u/v &nbsp;→&nbsp; dy/dx = (u′v − v′u) / v²</div><div class="warn"><strong>Your error in both attempts</strong>You wrote (u′v + v′u)/v² — that is the product rule sign. Quotient rule numerator always subtracts. Say: quotient = minus.</div><div class="lcard"><div class="ct">Also from P2 Q3 — coefficient error</div><div class="cb">For u=6x²−4: u′=12x. You wrote u′=8x in Paper 2. d/dx[6x²]=12x (bring down the 2, multiply: 6×2=12). Check coefficients before applying the rule.</div></div><div class="lcard"><div class="ct">Memory trick</div><div class="cb">"Low d-high minus high d-low, square the bottom and away we go." Low=v, high=u. The minus is locked in by "minus".</div></div>`,
+   qs:[{q:"The quotient rule formula for y=u/v is:",o:["(u′v+v′u)/v²","(u′v−v′u)/v²","(v′u−u′v)/v²","u′/v′"],a:1,e:"(u′v−v′u)/v². Minus in the numerator. The most commonly misremembered formula in HL."},
+       {q:"For y=sinx/x, which is u and which is v?",o:["u=sinx, v=x","u=x, v=sinx","u=sin, v=1","u=1, v=sinx/x"],a:0,e:"Numerator=u, denominator=v. Always. u=sinx, u′=cosx; v=x, v′=1."},
+       {q:"For f(x)=(6x²−4)/eˣ, what is u′?",o:["8x","6x","12x","2x"],a:2,e:"u=6x²−4. d/dx[6x²]=12x (6×2=12). You wrote 8x in P2 Q3. d/dx[−4]=0. So u′=12x."},
+       {q:"You write (u′v+v′u)/v². What went wrong?",o:["Used wrong u and v","Used product rule sign in quotient rule","Forgot to square denominator","Wrong v′"],a:1,e:"The quotient rule numerator is u′v MINUS v′u. The plus sign belongs in the product rule. This was your error in both P1 Q3 attempts."}],
+  },
+
+  {id:2,label:"Geometric series method",group:"P1 — Priority 1",ico:"p1",pri:"Priority 1",src:"P1 Q1",marks:"7 marks",ctx:"ctx-r",
+   ctxTxt:"Complete blank in exam. At home you wrote Sₙ formula but stopped. Missing step: divide S₄÷S₂ to cancel u₁ and isolate r.",
+   learn:`<div class="fbox">Sₙ = u₁(rⁿ−1)/(r−1) &nbsp;|&nbsp; S₂ = u₁(r+1) &nbsp;|&nbsp; S₄ = u₁(r²+1)(r+1)</div><div class="lcard"><div class="ct">The two-equation division method</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Write S₂=u₁(r+1)=10.</li><li><span class="snum">2</span>Write S₄=u₁(r²+1)(r+1)=30.</li><li><span class="snum">3</span>Divide: S₄÷S₂=(r²+1)(r+1)/(r+1)=30/10. The (r+1) cancels.</li><li><span class="snum">4</span>r²+1=3 → r²=2. This is the proof.</li><li><span class="snum">5</span>Given r=√2: u₁(√2+1)=10 → u₁=10(√2−1). S₁₀=310.</li></ul></div></div><div class="warn"><strong>The unlock</strong>Two partial sums given? First move: divide the larger by the smaller to cancel u₁.</div>`,
+   qs:[{q:"S₂=u₁(r+1)=10, S₄=u₁(r²+1)(r+1)=30. S₄÷S₂ gives:",o:["r+1=3","r²+1=3","u₁=3","r²=3"],a:1,e:"Dividing cancels u₁ and (r+1): (r²+1)=3 → r²=2."},
+       {q:"With r=√2, r¹⁰ equals:",o:["16","32","64","√2"],a:1,e:"r¹⁰=(√2)¹⁰=2^(10/2)=2⁵=32."},
+       {q:"u₁(√2+1)=10. Rationalising gives u₁=",o:["10(√2−1)","10/(√2+1)","5","√2"],a:0,e:"Multiply by (√2−1)/(√2−1): u₁=10(√2−1)/(2−1)=10(√2−1)."},
+       {q:"S₁₀ = u₁(r¹⁰−1)/(r−1) = 10(√2−1)(31)/(√2−1) =",o:["155","310","620","31√2"],a:1,e:"The (√2−1) factors cancel: S₁₀=10×31=310."}],
+  },
+
+  {id:3,label:"Trig substitution integration",group:"P1 — Priority 2",ico:"p2",pri:"Priority 2",src:"P1 Q2",marks:"8 marks",ctx:"ctx-r",
+   ctxTxt:"Both attempts stall after x=2sec(t). You never converted dx and applied the quotient rule to the integral instead of integrating.",
+   learn:`<div class="fbox">x=a·sec(t) → dx=a·sec(t)tan(t)dt &nbsp;|&nbsp; sec²t−1=tan²t</div><div class="lcard"><div class="ct">5-step method for √(x²−a²)</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Substitute x=2sec(t).</li><li><span class="snum">2</span>Find dx: differentiate → dx=2sec(t)tan(t)dt. This is what you missed.</li><li><span class="snum">3</span>Simplify √(x²−4)=√(4tan²t)=2tan(t) using sec²t−1=tan²t.</li><li><span class="snum">4</span>Substitute everything, cancel, INTEGRATE w.r.t. t.</li><li><span class="snum">5</span>Change limits: x=2→t=0; x=4→t=π/3.</li></ul></div></div><div class="warn"><strong>Exam error</strong>After substituting, you applied the quotient rule — treating the integral as differentiation. The ∫ sign means integrate, not differentiate.</div>`,
+   qs:[{q:"For x=3sec(t), dx equals:",o:["3dt","3sec(t)dt","3sec(t)tan(t)dt","3tan(t)dt"],a:2,e:"dx/dt=3sec(t)tan(t), so dx=3sec(t)tan(t)dt. This is the step you missed."},
+       {q:"√(4sec²t−4) simplifies to:",o:["2sec(t)","4tan(t)","2tan(t)","2sec(t)tan(t)"],a:2,e:"√(4(sec²t−1))=√(4tan²t)=2tan(t) using sec²t−1=tan²t."},
+       {q:"After substitution you see ∫f(t)dt. You should:",o:["Apply quotient rule","Apply product rule","Integrate w.r.t. t","Differentiate"],a:2,e:"INTEGRATE. Your exam error was applying differentiation rules to an integral."},
+       {q:"When x=4 and x=2sec(t), the upper limit t=",o:["π/4","π/3","π/6","π/2"],a:1,e:"4=2sec(t) → sec(t)=2 → cos(t)=½ → t=π/3."}],
+  },
+
+  {id:4,label:"L'Hôpital's rule",group:"P1 — Priority 2",ico:"p2",pri:"Priority 2",src:"P1 Q5",marks:"6 marks",ctx:"ctx-a",
+   ctxTxt:"Two errors: (1) stopped after one L'H application when still 0/0. (2) wrote sin(2×0)=sin(2) instead of sin(0)=0.",
+   learn:`<div class="fbox">Apply L'H when limit gives 0/0 or ∞/∞. Differentiate top and bottom separately. Repeat until non-indeterminate.</div><div class="warn"><strong>Error 1 — stopped too soon</strong>After first application you got 0/0 again and stopped. L'H can be applied as many times as needed. Always check the form after each application.</div><div class="warn"><strong>Error 2 — argument substitution</strong>sin(2x) at x=0: argument=2×0=0, then sin(0)=0. You wrote sin(2) — you treated the coefficient as the argument.</div>`,
+   qs:[{q:"Condition to apply L'Hôpital's rule:",o:["Denominator=0","Limit gives 0/0 or ∞/∞","Function is continuous","Limit is finite"],a:1,e:"L'H applies only when the limit gives an indeterminate form: 0/0 or ∞/∞."},
+       {q:"After one L'H application you still get 0/0:",o:["Limit doesn't exist","Apply L'H again","Answer is 0","Use substitution"],a:1,e:"Apply L'H again. Repeat until non-indeterminate. Your exam error was stopping here."},
+       {q:"sin(2x) at x=0 equals:",o:["sin(2)","sin(0)=0","2","2sin(0)"],a:1,e:"Substitute into the ARGUMENT first: 2×0=0, then sin(0)=0. Not sin(2)."},
+       {q:"lim(x→0) sinx/x via L'H gives:",o:["0","cos(x)/1→1","sin(0)/0","∞"],a:1,e:"d/dx[sinx]=cosx, d/dx[x]=1. Limit: cos(0)/1=1."}],
+  },
+
+  {id:5,label:"Trig modelling",group:"P1 — Priority 2",ico:"p2",pri:"Priority 2",src:"P1 Q9",marks:"4 marks",ctx:"ctx-r",
+   ctxTxt:"Both attempts: amplitude=32 instead of 36. You used diameter 72 as max height. Max height = 8+72=80. Amplitude=(80−8)/2=36.",
+   learn:`<div class="fbox">Amplitude=(max−min)/2 &nbsp;|&nbsp; b=2π/T &nbsp;|&nbsp; midline=(max+min)/2</div><div class="warn"><strong>Both attempts</strong>You computed (72−8)/2=32 using diameter as max. Max height=lowest+diameter=8+72=80. Amplitude=(80−8)/2=36.</div><div class="lcard"><div class="ct">Always draw first — label 3 things</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Lowest point above ground: 8m.</li><li><span class="snum">2</span>Highest point = lowest + diameter = 8+72=80m.</li><li><span class="snum">3</span>Amplitude=(80−8)/2=36. Midline d=(80+8)/2=44. ✓</li></ul></div></div>`,
+   qs:[{q:"Diameter 60m, lowest point 4m. Maximum height=",o:["60m","64m","56m","30m"],a:1,e:"Max=lowest+diameter=4+60=64m."},
+       {q:"Using same wheel (max=64, min=4): amplitude=",o:["30","32","60","34"],a:0,e:"(64−4)/2=60/2=30m."},
+       {q:"Q9: diameter=72, lowest=8. Correct amplitude=",o:["32","36","40","44"],a:1,e:"Max=8+72=80. Amplitude=(80−8)/2=36. You got 32 because you used (72−8)/2."},
+       {q:"Period=12 min. Value of b in h=36cos(bt)+44:",o:["12","π/6","π/12","6"],a:1,e:"b=2π/T=2π/12=π/6."}],
+  },
+
+  {id:6,label:"Unit circle & CAST",group:"P1 — Priority 3",ico:"p3",pri:"Priority 3",src:"P1 Q4",marks:"7 marks",ctx:"ctx-r",
+   ctxTxt:"Blank in both attempts. Need to solve 2sinx=−1 → sinx=−½ → x=7π/6 and 11π/6 in [0,2π).",
+   learn:`<div class="fbox">sin(π/6)=½ &nbsp;|&nbsp; sin(π/4)=√2/2 &nbsp;|&nbsp; sin(π/3)=√3/2 &nbsp;|&nbsp; sin(π/2)=1</div><div class="lcard"><div class="ct">CAST rule — finding all solutions</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>sinx=−½ is negative → solutions in Q3 and Q4.</li><li><span class="snum">2</span>Reference angle: sin(π/6)=½ → reference=π/6.</li><li><span class="snum">3</span>Q3: π+π/6=7π/6. &nbsp;Q4: 2π−π/6=11π/6.</li><li><span class="snum">4</span>Both in [0,2π)? 7π/6≈3.67 ✓ and 11π/6≈5.76 ✓</li></ul></div></div>`,
+   qs:[{q:"sinx=−½ is negative. Solutions in [0,2π) are in:",o:["Q1 and Q2","Q2 and Q3","Q3 and Q4","Q1 and Q4"],a:2,e:"Sine is negative in Q3 and Q4."},
+       {q:"Reference angle for sin=½:",o:["π/4","π/6","π/3","π/2"],a:1,e:"sin(π/6)=½. Reference angle=π/6."},
+       {q:"Q3 solution:",o:["π−π/6","π+π/6=7π/6","2π−π/6","3π/2"],a:1,e:"Q3=π+reference=π+π/6=7π/6."},
+       {q:"Q4 solution:",o:["2π+π/6","11π/6","5π/6","7π/6"],a:1,e:"Q4=2π−reference=2π−π/6=11π/6."}],
+  },
+
+  {id:7,label:"Statistics — CF graphs",group:"P1 — Priority 3",ico:"p3",pri:"Priority 3",src:"P1 Q8 / P2 Q1",marks:"9 marks",ctx:"ctx-g",
+   ctxTxt:"Most accessible topic. P1: got median, abandoned b and c. P2 home: improved SD formula but conceptual explanations still blank.",
+   learn:`<div class="fbox">Median→y=n/2 &nbsp;|&nbsp; Percentile p%→y=(p/100)×n &nbsp;|&nbsp; 'More than k'→y=(1−p/100)×n</div><div class="warn"><strong>'More than' flip</strong>'10% MORE than k' → 90% LESS than k → y=0.9×80=72. CF graphs show LESS THAN values. Always flip.</div><div class="lcard"><div class="ct">Linear transform rules — write-down answers</div><div class="cb">Add k to all values: mean+k, SD unchanged, median+k.<br>Why SD unchanged: adding k shifts all values AND the mean equally — distances between values are preserved.</div></div>`,
+   qs:[{q:"n=80. '10% spend MORE than k hours.' y-value for k:",o:["y=8","y=72","y=40","y=70"],a:1,e:"10% more→90% less→y=0.9×80=72."},
+       {q:"CF at h=7 is 4, CF at h=15 is 58. Frequency for 7<h≤15:",o:["58","4","54","62"],a:2,e:"58−4=54."},
+       {q:"All marks +2. New standard deviation:",o:["SD+2","SD−2","Unchanged","SD×2"],a:2,e:"Adding a constant doesn't change spread. SD unchanged."},
+       {q:"Old mean=6.75. All marks +2. New mean:",o:["6.75","8.75","13.5","85.6"],a:1,e:"6.75+2=8.75. You wrote 85.6 in the P2 exam — decimal error."}],
+  },
+
+  {id:8,label:"Graph transformations",group:"P1 — Priority 3",ico:"p3",pri:"Priority 3",src:"P1 Q10d",marks:"5 marks",ctx:"ctx-a",
+   ctxTxt:"Q10d: stretch in x-direction by factor 2 → g(x)=f(x/2). You wrote g(x)=xe⁻ˣ−2 (a vertical shift — wrong).",
+   learn:`<div class="fbox">Horizontal stretch ×k: replace x with x/k → g(x)=f(x/k)<br>Vertical stretch ×k: g(x)=k·f(x)<br>Translation (a,b): g(x)=f(x−a)+b</div><div class="warn"><strong>Your Q10d error</strong>'Stretch by 2 in x-direction' → g(x)=f(x/2)=(x/2)e^(−x/2). You wrote xe^(−x)−2 — a downward shift, not a stretch. Horizontal changes go INSIDE the bracket.</div>`,
+   qs:[{q:"f(x) stretched horizontally by factor 3 gives:",o:["3f(x)","f(3x)","f(x/3)","f(x)+3"],a:2,e:"Horizontal stretch by k: replace x with x/k. Factor 3 → f(x/3)."},
+       {q:"f(x)=xe⁻ˣ, horizontal stretch ×2 gives g(x)=",o:["2xe⁻ˣ","xe⁻ˣ−2","(x/2)e^(−x/2)","xe^(−x/2)"],a:2,e:"g(x)=f(x/2)=(x/2)·e^(−x/2). You wrote xe^(−x)−2 in Q10d."},
+       {q:"After horizontal stretch ×2, maximum of g moves from x=1 to x=",o:["1","2","½","0"],a:1,e:"All x-coordinates double. Maximum moves from x=1 to x=2."},
+       {q:"Translate y=f(x) by vector (2,−3). New function:",o:["f(x+2)−3","f(x−2)+3","f(x−2)−3","f(x+2)+3"],a:2,e:"Translation (a,b)→f(x−a)+b. Horizontal translations have opposite sign inside."}],
+  },
+
+  {id:9,label:"Rate of change vs value",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q4",marks:"6 marks",ctx:"ctx-p",
+   ctxTxt:"Critical: you computed n(15)≈5622 (population count) for 'rate of increase'. Rate=dn/dt=derivative, not n itself.",
+   learn:`<div class="fbox">n(t) = count at time t &nbsp;|&nbsp; dn/dt = rate of change = derivative of n</div><div class="warn"><strong>Your P2 Q4 error</strong>'Rate of increase at t=15': you computed n(15)=800e^1.95≈5622 — the bacteria count. Rate=dn/dt=0.13×800e^(0.13t). At t=15: 0.13×5622≈731 bacteria/minute.</div><div class="lcard"><div class="ct">Part c: find k where rate &gt; 10000</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Rate dn/dt=104e^(0.13k)>10000.</li><li><span class="snum">2</span>e^(0.13k)>96.15 → 0.13k>ln(96.15)≈4.566.</li><li><span class="snum">3</span>k>35.1 → k=36 (since k∈Z).</li><li><span class="snum">4</span>You got k≈2.3 because you solved 800e^(0.13k)=10000 — the wrong equation.</li></ul></div></div>`,
+   qs:[{q:"n=800e^(0.13t). What is dn/dt?",o:["800e^(0.13t)","104e^(0.13t)","0.13t×800","800×0.13"],a:1,e:"d/dt[800e^(0.13t)]=800×0.13×e^(0.13t)=104e^(0.13t). Chain rule gives factor 0.13."},
+       {q:"'Rate of increase at t=15' means:",o:["n(15)≈5622","dn/dt at t=15","n(15)−n(0)","5622/800"],a:1,e:"Rate=derivative=dn/dt. You computed n(15)—the count, not the rate."},
+       {q:"Rate>10000. Set up the correct inequality:",o:["800e^(0.13k)>10000","104e^(0.13k)>10000","0.13k>10000","800×0.13k>10000"],a:1,e:"dn/dt=104e^(0.13k)>10000. NOT 800e^(0.13k) — that is n, not the rate."},
+       {q:"104e^(0.13k)>10000 → k>",o:["2.3","17.7","35.1→k=36","ln(10000)"],a:2,e:"e^(0.13k)>96.15 → 0.13k>ln(96.15)→k>35.1 → k=36."}],
+  },
+
+  {id:10,label:"Systems from curve conditions",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q7",marks:"8 marks",ctx:"ctx-p",
+   ctxTxt:"Exam: 1 of 3 equations. Home: 2 of 3. Missing: 3rd equation from y′=0 at the minimum (x=2).",
+   learn:`<div class="fbox">3 unknowns → need 3 equations: (1) point on curve (2) asymptote condition (3) max/min condition</div><div class="lcard"><div class="ct">Q7 three-equation setup for y=(x−4)/(ax²+bx+c)</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Point (2,1): 1=(2−4)/(4a+2b+c) → 4a+2b+c=−2 ✓</li><li><span class="snum">2</span>Asymptote x=1: denominator=0 → a+b+c=0 ✓</li><li><span class="snum">3</span>Minimum at x=2: y′=0 at x=2 → differentiate y using quotient rule, set numerator=0 at x=2 → 3rd equation.</li><li><span class="snum">4</span>Solve the 3×3 system.</li></ul></div></div>`,
+   qs:[{q:"Vertical asymptote at x=1 means:",o:["Numerator=0 at x=1","Denominator=0 at x=1","y=1","y′=0 at x=1"],a:1,e:"Vertical asymptotes: denominator=0. At x=1: a+b+c=0."},
+       {q:"Local minimum at (2,1) gives how many equations?",o:["1","2","3","0"],a:1,e:"Two: the curve passes through (2,1) [one equation] AND y′=0 at x=2 [second equation]."},
+       {q:"How many equations needed to find 3 unknowns a,b,c?",o:["1","2","3","4"],a:2,e:"3 unknowns always needs 3 independent equations."},
+       {q:"From point (2,1): (2−4)/(4a+2b+c)=1 simplifies to:",o:["4a+2b+c=2","4a+2b+c=−2","4a+2b+c=1","2a+b+c=−1"],a:1,e:"(−2)/(4a+2b+c)=1 → 4a+2b+c=−2. You had this in both attempts."}],
+  },
+
+  {id:11,label:"Implicit differentiation",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q5",marks:"5 marks",ctx:"ctx-p",
+   ctxTxt:"You wrote d/dx[cos(xy)]=−sin(xy) — only the outer function. Missed: chain rule gives −sin(xy)·(y+x·dy/dx).",
+   learn:`<div class="fbox">Treat y as a function of x. d/dx[y]=dy/dx. Chain rule on all y-terms.</div><div class="lcard"><div class="ct">Q5 step-by-step: x+y−cos(xy)=0</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>d/dx[x]=1.</li><li><span class="snum">2</span>d/dx[y]=dy/dx.</li><li><span class="snum">3</span>d/dx[cos(xy)]=−sin(xy)·d/dx[xy] (chain rule).</li><li><span class="snum">4</span>d/dx[xy]=y+x·dy/dx (product rule).</li><li><span class="snum">5</span>Collect dy/dx: dy/dx(1+x·sin(xy))=−1−y·sin(xy).</li><li><span class="snum">6</span>dy/dx=−(1+y·sin(xy))/(1+x·sin(xy)). ✓</li></ul></div></div>`,
+   qs:[{q:"d/dx[y] when y is a function of x:",o:["1","0","dy/dx","y"],a:2,e:"Chain rule: d/dx[y]=dy/dx. Fundamental rule of implicit differentiation."},
+       {q:"d/dx[y²] equals:",o:["2y","2y·dy/dx","2","dy/dx"],a:1,e:"Chain rule: d/dx[y²]=2y·dy/dx."},
+       {q:"d/dx[cos(xy)]: the outer function is cos(·), inner is xy. Result:",o:["−sin(xy)","−sin(xy)·(y+x·dy/dx)","sin(xy)·(y+x·dy/dx)","−sin(xy)·x"],a:1,e:"Chain rule: −sin(xy)·d/dx[xy]. Then product rule on xy: d/dx[xy]=y+x·dy/dx."},
+       {q:"d/dx[xy] using product rule (u=x, v=y):",o:["y","x·dy/dx","y+x·dy/dx","1+dy/dx"],a:2,e:"u′v+v′u=1·y+x·dy/dx=y+x·dy/dx."}],
+  },
+
+  {id:12,label:"GDC fluency",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q2, Q3",marks:"7 marks",ctx:"ctx-p",
+   ctxTxt:"Q2 left almost blank with GDC on the desk. arccos(0.6) is one button press. Paper 2 means: see a number → reach for GDC immediately.",
+   learn:`<div class="fbox">Paper 2 = GDC paper. Setup the equation, then use GDC for the numerical result.</div><div class="lcard"><div class="ct">Q2: angle BAC with AB=6, AC=10</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>cos(BAC)=adjacent/hypotenuse=6/10=0.6.</li><li><span class="snum">2</span>GDC: 2nd→cos→0.6→enter = 53.13°.</li><li><span class="snum">3</span>Write: cos(BAC)=0.6 → BAC=arccos(0.6)≈53.13°.</li></ul></div></div><div class="warn"><strong>The Paper 2 rule</strong>Any question with specific numbers → GDC first. Write the setup, write 'using GDC', write the answer. Paper 2 rewards GDC use, not mental arithmetic.</div>`,
+   qs:[{q:"Right triangle: adjacent=6, hypotenuse=10. Angle=arccos(6/10). GDC gives:",o:["30°","45°","53.1°","60°"],a:2,e:"cos⁻¹(0.6)=53.13°."},
+       {q:"f(x)=(6x²−4)/eˣ. To find x-intercept, set:",o:["f(x)=1","eˣ=0","6x²−4=0","f′(x)=0"],a:2,e:"f(x)=0 and eˣ≠0 always, so 6x²−4=0 → x=√(2/3)≈0.816."},
+       {q:"'Rate of increase' — what to enter in GDC?",o:["n(t)","dn/dt","n(t)/t","n(t)−n(0)"],a:1,e:"Rate=derivative. Enter dn/dt, not n(t)."},
+       {q:"Best approach for finding maximum of f(x) on Paper 2:",o:["Set f(x)=0","Set f′(x)=0 by hand","Graph f in GDC and use maximum function","Guess"],a:2,e:"Graph in GDC, use maximum function. Write the setup and GDC result."}],
+  },
+
+  {id:13,label:"Linear transforms on stats",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q1b-c",marks:"5 marks",ctx:"ctx-p",
+   ctxTxt:"SD after +2 and median explanation still blank in home attempt. SD unchanged. Mean+2. Median+2. These are write-down answers.",
+   learn:`<div class="fbox">Add k: mean+k, SD unchanged, median+k<br>Multiply by k: mean×k, SD×k, median×k</div><div class="lcard"><div class="ct">Why SD doesn't change</div><div class="cb">SD measures distance between each value and the mean. Adding k to every value AND to the mean keeps all distances the same. Spread unchanged.</div></div><div class="lcard"><div class="ct">Q1c: why median unchanged when 9th student joins</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Sorted 8 values: 3,4,6,7,7,8,9,10. Median=(7+7)/2=7.</li><li><span class="snum">2</span>9th student scores 7. Sorted 9: 3,4,6,7,7,7,8,9,10.</li><li><span class="snum">3</span>New median (5th of 9)=7. Unchanged.</li><li><span class="snum">4</span>Explanation: "The 9th value falls at the median position and does not displace the central value."</li></ul></div></div>`,
+   qs:[{q:"All marks +3. New standard deviation:",o:["SD+3","SD−3","SD unchanged","SD×3"],a:2,e:"Adding a constant preserves all distances. SD unchanged."},
+       {q:"Old mean=6.75. All marks +2. New mean:",o:["6.75","8.75","13.5","5.75"],a:1,e:"6.75+2=8.75. Write-down."},
+       {q:"All marks ×2. Standard deviation:",o:["Unchanged","Doubles","Halves","SD+2"],a:1,e:"Multiplying by k multiplies SD by k. Distances double."},
+       {q:"9 values: 3,4,6,7,7,7,8,9,10. Median (5th value):",o:["7","7.5","8","Changes"],a:0,e:"5th value=7. Unchanged."}],
+  },
+
+  {id:14,label:"Proof by induction",group:"P2 — Grade 12",ico:"nw",pri:"Grade 12",src:"P2 Q6",marks:"8 marks",ctx:"ctx-p",
+   ctxTxt:"You started base case at n=1, but the domain is n≥2. At n=1, (1−a)¹=1−a which equals 1−(1)a — equality not strict inequality. Base case fails.",
+   learn:`<div class="fbox">4 steps: (1) Base case (2) Inductive hypothesis (3) Inductive step (4) Conclusion</div><div class="lcard"><div class="ct">Q6: (1−a)ⁿ>1−na, n≥2, 0&lt;a&lt;1</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>Base case n=2: LHS=(1−a)²=1−2a+a². RHS=1−2a. LHS−RHS=a²>0. ✓</li><li><span class="snum">2</span>Assume true for n=k: (1−a)ᵏ>1−ka.</li><li><span class="snum">3</span>Prove n=k+1: (1−a)^(k+1)=(1−a)ᵏ·(1−a)>(1−ka)(1−a)=1−(k+1)a+ka²>1−(k+1)a since ka²>0. ✓</li><li><span class="snum">4</span>Conclusion: true for n=2, if true for n=k then true for n=k+1, ∴ true for all n≥2. ■</li></ul></div></div><div class="warn"><strong>Your error</strong>You started at n=1 (outside the domain). At n=1: (1−a)¹=1−a = 1−(1)a — equality, not strict inequality. The base case fails. Always check what the stated domain says for the base case.</div>`,
+   qs:[{q:"For a proof where n≥2, the base case should verify at n=",o:["n=0","n=1","n=2","n=k"],a:2,e:"Test the smallest value in the domain. If n≥2, test n=2. You tested n=1 — outside the domain."},
+       {q:"The inductive hypothesis for n=k states:",o:["Prove (1−a)^k>1−ka","Assume (1−a)^k>1−ka","(1−a)^(k+1)>1−(k+1)a","k≥2"],a:1,e:"ASSUME true for n=k. Then use it to PROVE n=k+1."},
+       {q:"To get (1−a)^(k+1), multiply (1−a)^k by:",o:["(1−a)","(1−ka)","(1+a)","k"],a:0,e:"(1−a)^(k+1)=(1−a)^k·(1−a). Then replace (1−a)^k with the hypothesis bound."},
+       {q:"(1−ka)(1−a)=1−(k+1)a+ka². Is this >1−(k+1)a?",o:["No, equal","No, less","Yes, since ka²>0","Cannot tell"],a:2,e:"1−(k+1)a+ka²>1−(k+1)a since ka²>0 (k≥2, a>0). Inductive step complete."}],
+  },
+
+  {id:15,label:"Partial sums vs single terms",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q10",marks:"4 marks",ctx:"ctx-p",
+   ctxTxt:"Q10b(ii): you wrote f₄(x)=(−2x²)⁴=16x⁸ — the 4th term only. f₄(x) is the SUM of ALL terms from r=0 to r=4.",
+   learn:`<div class="fbox">fₙ(x) = Σ(r=0 to n)(−2x²)ʳ = sum of (n+1) terms</div><div class="lcard"><div class="ct">f₄(x) expanded</div><div class="cb">r=0: 1 &nbsp;|&nbsp; r=1: −2x² &nbsp;|&nbsp; r=2: 4x⁴ &nbsp;|&nbsp; r=3: −8x⁶ &nbsp;|&nbsp; r=4: 16x⁸<br><br>f₄(x) = 1−2x²+4x⁴−8x⁶+16x⁸. Not just 16x⁸.</div></div><div class="lcard"><div class="ct">Convergence of the infinite series</div><div class="cb">Geometric series with ratio r=−2x². Converges when |−2x²|&lt;1 → 2x²&lt;1 → |x|&lt;1/√2≈0.707. Sum = 1/(1+2x²).</div></div>`,
+   qs:[{q:"fₙ(x)=Σ(r=0 to n)(−2x²)ʳ. f₄(x) has how many terms?",o:["1","4","5","Infinite"],a:2,e:"r=0,1,2,3,4 → 5 terms."},
+       {q:"The r=0 term of (−2x²)ʳ is:",o:["0","−2x²","1","x²"],a:2,e:"(−2x²)⁰=1."},
+       {q:"f₃=1−2x²+4x⁴−8x⁶. The r=4 term adds:",o:["−8x⁶","16x⁸","−16x⁸","32x¹⁰"],a:1,e:"(−8x⁶)×(−2x²)=16x⁸. So f₄=1−2x²+4x⁴−8x⁶+16x⁸."},
+       {q:"The series converges when |x| &lt;",o:["1","1/√2","2","1/2"],a:1,e:"|−2x²|&lt;1 → |x|&lt;1/√2≈0.707."}],
+  },
+
+  {id:16,label:"Sin/cos at cardinal angles",group:"P2 — New gap",ico:"nw",pri:"New — P2",src:"P2 Q11",marks:"3 marks",ctx:"ctx-p",
+   ctxTxt:"Q11a: you got to 2π+asin(3π/2)+a but couldn't evaluate sin(3π/2)=−1. You were one line away from completing the proof.",
+   learn:`<div class="fbox">sin(π/2)=1 &nbsp;|&nbsp; sin(π)=0 &nbsp;|&nbsp; sin(3π/2)=−1 &nbsp;|&nbsp; sin(2π)=0<br>cos(π/2)=0 &nbsp;|&nbsp; cos(π)=−1 &nbsp;|&nbsp; cos(3π/2)=0 &nbsp;|&nbsp; cos(2π)=1</div><div class="lcard"><div class="ct">Q11 completion</div><div class="cb"><ul class="steps"><li><span class="snum">1</span>f(2π)=2π+asin(2π−π/2)+a=2π+asin(3π/2)+a.</li><li><span class="snum">2</span>sin(3π/2)=−1 (unit circle: straight down).</li><li><span class="snum">3</span>f(2π)=2π+a(−1)+a=2π−a+a=2π. ✓</li><li><span class="snum">4</span>You got to step 1 but wrote "2a sin" instead of evaluating.</li></ul></div></div>`,
+   qs:[{q:"sin(3π/2)=",o:["1","0","−1","√2/2"],a:2,e:"3π/2 points straight down on unit circle. y-coordinate=−1."},
+       {q:"cos(π)=",o:["1","0","−1","½"],a:2,e:"π points left. x-coordinate=−1."},
+       {q:"f(2π)=2π+asin(3π/2)+a. Using sin(3π/2)=−1:",o:["2π+2a","2π−a+a=2π","2π−a","2π+a"],a:1,e:"2π+a(−1)+a=2π. You were one line away."},
+       {q:"sin(2π)=",o:["1","−1","0","2π"],a:2,e:"2π completes full circle — back to start. sin(2π)=0."}],
+  }
+];
+
+// ── STATE MANAGEMENT ──
+function loadState() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    try { state = JSON.parse(stored); } catch(e) {}
+  }
+  if (!state.mastered) state.mastered = {};
+  if (!state.qAnswers) state.qAnswers = {};
+  if (!state.lastSeen) state.lastSeen = {};
+  if (!state.sessions) state.sessions = 0;
+  if (!state.firstLogin) state.firstLogin = new Date().toISOString();
+  if (!state.userName) state.userName = '';
+}
+
+function saveState() {
+  state.lastActive = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// ── LOGIN ──
+function doLogin() {
+  const name = document.getElementById('login-name').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  if (!name) { document.getElementById('login-err').style.display='block'; return; }
+  userName = name;
+  loadState();
+  state.userName = name;
+  state.sessions = (state.sessions || 0) + 1;
+  if (!state.firstLogin) state.firstLogin = new Date().toISOString();
+  saveState();
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('sid-name').textContent = name;
+  buildSidebar();
+  show(0);
+  updateProgress();
+  if (pass === TEACHER_PASS) { showDash(); }
+}
+
+// ── SIDEBAR ──
+function buildSidebar() {
+  const tl = document.getElementById('tlist');
+  tl.innerHTML = '';
+  let lastG = '';
+  TOPICS.forEach((t, i) => {
+    if (t.group !== lastG) {
+      lastG = t.group;
+      const g = document.createElement('div');
+      g.className = 'tgroup-lbl';
+      g.textContent = t.group;
+      tl.appendChild(g);
+    }
+    const b = document.createElement('button');
+    b.className = 'tbtn' + (i === 0 ? ' active' : '');
+    b.id = 'tb' + i;
+    b.onclick = () => show(i);
+    const done = state.mastered[i] ? '✓' : '';
+    b.innerHTML = `<span class="ico ico-${t.ico}">${t.pri.split(' ')[0]}</span><span class="tlbl">${t.label}</span><span class="ck" id="ck${i}" style="display:${done?'':'none'}">${done}</span>`;
+    tl.appendChild(b);
+  });
+}
+
+function updateProgress() {
+  const n = Object.values(state.mastered).filter(Boolean).length;
+  document.getElementById('prog').style.width = Math.round(n / 17 * 100) + '%';
+  document.getElementById('prog-lbl').textContent = n + ' of 17 mastered';
+}
+
+// ── TOPIC DISPLAY ──
+function show(i) {
+  curTopic = i;
+  state.lastSeen[i] = new Date().toISOString();
+  saveState();
+  document.querySelectorAll('.tbtn').forEach((b, j) => b.classList.toggle('active', j === i));
+  const t = TOPICS[i];
+  document.getElementById('ttl').textContent = t.label;
+  const pb = document.getElementById('pbdg');
+  pb.textContent = t.pri;
+  const cols = {p1:['#fcebeb','#791f1f'], p2:['#faeeda','#633806'], p3:['#eaf3de','#27500a'], nw:['#eeedfe','#3c3489']};
+  const [bg, fg] = cols[t.ico] || cols.nw;
+  pb.style.cssText = `background:${bg};color:${fg}`;
+  document.getElementById('sbdg').textContent = t.src + ' — ' + t.marks;
+  if (!state.qAnswers[i]) state.qAnswers[i] = new Array(t.qs.length).fill(null);
+  renderLearn(t, i);
+  renderPractice(t, i);
+  switchTab(curTab);
+}
+
+function renderLearn(t, i) {
+  document.getElementById('pane-learn').innerHTML = `
+    <div class="ctx-box ${t.ctx}"><strong>Your specific error from your actual paper:</strong> ${t.ctxTxt}</div>
+    ${t.learn}
+    <button class="mast-btn${state.mastered[i] ? ' done' : ''}" onclick="markMastered()" id="mast-btn">
+      ${state.mastered[i] ? 'Mastered ✓' : 'Mark as mastered when you can do this without help'}
+    </button>`;
+}
+
+function renderPractice(t, i) {
+  let h = '';
+  const ans = state.qAnswers[i] || [];
+  t.qs.forEach((q, qi) => {
+    const st = ans[qi];
+    const status = st === null || st === undefined ? 'Not answered' : (st === q.a ? 'Correct' : 'Incorrect');
+    h += `<div class="qa"><div class="qh"><span>Q${qi+1} of ${t.qs.length}</span><span>${status}</span></div>
+    <div class="qbody">${q.q}</div><div class="qopts">`;
+    q.o.forEach((o, oi) => {
+      let cls = 'qopt';
+      if (st !== null && st !== undefined) {
+        cls += oi === q.a ? ' cor' : oi === st && st !== q.a ? ' wrg' : ' rev';
+      }
+      const disabled = (st !== null && st !== undefined) ? 'disabled' : '';
+      h += `<button class="${cls}" ${disabled} onclick="answerQ(${i},${qi},${oi})">${o}</button>`;
+    });
+    const showExp = (st !== null && st !== undefined) ? 'on' : '';
+    h += `</div><div class="qexp ${showExp}">${q.e}</div></div>`;
+  });
+  document.getElementById('pane-practice').innerHTML = h;
+}
+
+function answerQ(ti, qi, oi) {
+  if (!state.qAnswers[ti]) state.qAnswers[ti] = new Array(TOPICS[ti].qs.length).fill(null);
+  if (state.qAnswers[ti][qi] !== null && state.qAnswers[ti][qi] !== undefined) return;
+  state.qAnswers[ti][qi] = oi;
+  saveState();
+  renderPractice(TOPICS[ti], ti);
+}
+
+function markMastered() {
+  state.mastered[curTopic] = !state.mastered[curTopic];
+  saveState();
+  document.getElementById('ck' + curTopic).style.display = state.mastered[curTopic] ? '' : 'none';
+  document.getElementById('ck' + curTopic).textContent = '✓';
+  const b = document.getElementById('mast-btn');
+  if (b) {
+    b.textContent = state.mastered[curTopic] ? 'Mastered ✓' : 'Mark as mastered when you can do this without help';
+    b.classList.toggle('done', state.mastered[curTopic]);
+  }
+  updateProgress();
+}
+
+function switchTab(t) {
+  curTab = t;
+  document.querySelectorAll('.pane').forEach(p => p.classList.add('hide'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.getElementById('pane-' + t).classList.remove('hide');
+  const map = { learn: 0, practice: 1 };
+  const idx = map[t];
+  if (idx !== undefined) document.querySelectorAll('.tab')[idx].classList.add('on');
+}
+
+// ── TEACHER DASHBOARD ──
+function showDash() {
+  document.getElementById('main-area').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  renderDash();
+}
+
+function hideDash() {
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('main-area').style.display = 'flex';
+}
+
+function renderDash() {
+  const name = state.userName || 'Student';
+  const lastActive = state.lastActive ? new Date(state.lastActive).toLocaleString('en-IN', {dateStyle:'medium',timeStyle:'short'}) : 'Never';
+  const firstLogin = state.firstLogin ? new Date(state.firstLogin).toLocaleDateString('en-IN', {dateStyle:'medium'}) : 'Unknown';
+  const masteredCount = Object.values(state.mastered).filter(Boolean).length;
+  let totalQ = 0, correctQ = 0, attemptedTopics = 0;
+  TOPICS.forEach((t, i) => {
+    const ans = state.qAnswers[i] || [];
+    const attempted = ans.filter(a => a !== null && a !== undefined).length;
+    if (attempted > 0) attemptedTopics++;
+    ans.forEach((a, qi) => {
+      if (a !== null && a !== undefined) {
+        totalQ++;
+        if (a === t.qs[qi].a) correctQ++;
+      }
+    });
+  });
+  const pct = totalQ > 0 ? Math.round(correctQ / totalQ * 100) : 0;
+  document.getElementById('dash-sub').textContent = `${name} — ${state.sessions || 1} session${state.sessions !== 1 ? 's' : ''} · First login: ${firstLogin} · Last active: ${lastActive}`;
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="dstat"><div class="dn" style="color:#639922">${masteredCount}/17</div><div class="dl">Topics mastered</div></div>
+    <div class="dstat"><div class="dn">${attemptedTopics}/17</div><div class="dl">Topics attempted</div></div>
+    <div class="dstat"><div class="dn">${correctQ}/${totalQ}</div><div class="dl">Questions correct</div></div>
+    <div class="dstat"><div class="dn" style="color:${pct>=70?'#639922':pct>=40?'#854f0b':'#791f1f'}">${pct}%</div><div class="dl">Practice accuracy</div></div>`;
+  let rows = '';
+  TOPICS.forEach((t, i) => {
+    const ans = state.qAnswers[i] || [];
+    const attempted = ans.filter(a => a !== null && a !== undefined);
+    const correct = attempted.filter((a, qi) => a === t.qs[qi] && t.qs[qi] ? a === t.qs[qi].a : false);
+    let corrCount = 0;
+    attempted.forEach((a, idx) => {
+      const origIdx = ans.findIndex((v, j) => j >= 0 && v !== null && v !== undefined);
+      if (a === t.qs[idx]?.a) corrCount++;
+    });
+    // recount properly
+    corrCount = 0;
+    ans.forEach((a, qi) => {
+      if (a !== null && a !== undefined && a === t.qs[qi]?.a) corrCount++;
+    });
+    const attCount = attempted.length;
+    const scoreStr = attCount > 0 ? `${corrCount}/${attCount}` : '—';
+    const scorePct = attCount > 0 ? corrCount / attCount : -1;
+    const scoreCls = attCount === 0 ? 'pill-none' : scorePct >= 0.75 ? 'pill-good' : scorePct >= 0.5 ? 'pill-mid' : 'pill-low';
+    const mastCls = state.mastered[i] ? 'pill-done' : 'pill-pend';
+    const mastTxt = state.mastered[i] ? 'Mastered' : 'Pending';
+    const lastS = state.lastSeen[i] ? new Date(state.lastSeen[i]).toLocaleDateString('en-IN',{day:'numeric',month:'short'}) : '—';
+    const priBg = t.ico==='p1'?'#fcebeb':t.ico==='p2'?'#faeeda':t.ico==='p3'?'#eaf3de':'#eeedfe';
+    const priCol = t.ico==='p1'?'#791f1f':t.ico==='p2'?'#633806':t.ico==='p3'?'#27500a':'#3c3489';
+    rows += `<tr>
+      <td style="color:var(--text3)">${i+1}</td>
+      <td style="font-weight:600">${t.label}</td>
+      <td style="color:var(--text2)">${t.src}</td>
+      <td><span class="score-pill" style="background:${priBg};color:${priCol}">${t.pri}</span></td>
+      <td><span class="score-pill ${scoreCls}">${scoreStr}</span></td>
+      <td><span class="score-pill ${mastCls}">${mastTxt}</span></td>
+      <td class="last-seen">${lastS}</td>
+    </tr>`;
+  });
+  document.getElementById('dash-body').innerHTML = rows;
+  const p2Topics = [9,10,11,12,13,14,15,16];
+  const p2Done = p2Topics.filter(i => state.mastered[i]).length;
+  document.getElementById('dash-note').textContent = `P1 gaps: ${[0,1,2,3,4,5,6,7,8].filter(i=>state.mastered[i]).length}/9 mastered · P2 gaps: ${p2Done}/8 mastered · Teacher password: IndusTeacher2026`;
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+});
+</script>
+</body>
+</html>
